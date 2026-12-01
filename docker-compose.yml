@@ -1,0 +1,30 @@
+# Self-hosted services for Live Events Finder.
+#   docker compose up -d searxng            # search (required)
+#   docker compose --profile ollama up -d   # also run Ollama in Docker (optional)
+# On a Mac, prefer the native Ollama app: Docker on macOS has no GPU access.
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: evagent-searxng
+    ports:
+      - "127.0.0.1:8888:8080"   # local only
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+      # Set in .env (any long random string): python3 -c "import secrets; print(secrets.token_hex(32))"
+      - SEARXNG_SECRET=${SEARXNG_SECRET:?Set SEARXNG_SECRET in .env}
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: evagent-ollama
+    profiles: ["ollama"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama:

@@ -1,0 +1,20 @@
+# SearXNG settings for Live Events Finder (local use only).
+# Full reference: https://docs.searxng.org/admin/settings/index.html
+use_default_settings: true
+
+general:
+  instance_name: "evagent-search"
+
+server:
+  # Placeholder: docker-compose passes the real key from SEARXNG_SECRET in .env.
+  secret_key: "set-SEARXNG_SECRET-in-.env"
+  # The bot limiter would block the app's automated JSON requests.
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  # The app reads results as JSON; SearXNG serves only HTML unless json is listed here.
+  formats:
+    - html
+    - json

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Events Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Live Events Finder</h1>
+      <p class="tagline">Music, comedy and other live events in your city over the next two weeks.</p>
+    </header>
+
+    <form id="search-form" autocomplete="off">
+      <label for="city" class="visually-hidden">City</label>
+      <input id="city" name="city" type="text" list="cities" placeholder="Enter a city, e.g. Bengaluru" maxlength="80" required>
+      <datalist id="cities">
+        <option value="Bengaluru"></option>
+        <option value="Mumbai"></option>
+        <option value="Delhi"></option>
+        <option value="Hyderabad"></option>
+        <option value="Chennai"></option>
+        <option value="Pune"></option>
+        <option value="Kolkata"></option>
+        <option value="London"></option>
+        <option value="New York"></option>
+        <option value="Berlin"></option>
+        <option value="Singapore"></option>
+        <option value="Sydney"></option>
+      </datalist>
+      <button id="search-button" type="submit">Search</button>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Pick a city to see what's on.</p>
+    <ul id="warnings" class="warnings" hidden></ul>
+    <div id="error" class="error" hidden>
+      <span id="error-text"></span>
+      <button id="retry-button" type="button">Retry</button>
+    </div>
+
+    <div id="filters" class="filters" role="group" aria-label="Filter by category" hidden></div>
+
+    <div id="table-wrap" class="table-wrap" hidden>
+      <table id="results">
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="date">Date</button></th>
+            <th scope="col"><button type="button" data-sort="time">Time</button></th>
+            <th scope="col"><button type="button" data-sort="name">Event</button></th>
+            <th scope="col"><button type="button" data-sort="category">Category</button></th>
+            <th scope="col"><button type="button" data-sort="venue">Venue</button></th>
+            <th scope="col"><button type="button" data-sort="price">Price</button></th>
+            <th scope="col"><button type="button" data-sort="source">Source</button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

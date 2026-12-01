@@ -1,0 +1,8 @@
+.venv
+.env
+__pycache__/
+.pytest_cache/
+.venv.nosync/
+.venv-old-icloud/
+.DS_Store
+.claude/settings.local.json
